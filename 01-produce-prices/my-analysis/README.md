@@ -1,7 +1,8 @@
 # My part
 
-The pipeline in `src/` was built with an AI assistant (see the project README). The files in this folder are mine:
-five SQL answers and a Power BI report on the same database.
+The pipeline in `src/` was built with an AI assistant (see the project README). This folder is for the part I do by hand:
+five SQL answers, a few notes and a Power BI report on the same database. The question files are there from the start; an
+answer counts once `check.py` ticks it. **In progress: 0 of 5.**
 
 | File | Question | Skill |
 | --- | --- | --- |

@@ -25,7 +25,7 @@ jobs in Turkey. Script and full table: [`market-scan/`](market-scan).
 
 ## How it is made
 
-Pipeline code is written with an AI assistant (Claude) and tested. Every project has a `my-analysis/` folder with the part I
-do by hand: SQL answers, interpretation, the Power BI report. Each README says who did what.
+Pipeline code is written with an AI assistant (Claude) and tested. Every project has a `my-analysis/` folder for the part I
+do by hand: SQL answers, interpretation, a Power BI report. Each README says who did what and how far my part is.
 
 Code: MIT. Data keeps the licence of its source, named in each project.

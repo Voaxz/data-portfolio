@@ -60,8 +60,10 @@ python -m http.server -d docs                                           # dashbo
 
 ## Who did what
 
-I set the question and the direction, and I answer for the result. The pipeline code was written with an AI assistant
-(Claude). My own work is in [`my-analysis/`](my-analysis): SQL answers checked by `check.py`, notes on what caused the big
-price jumps, and the Power BI report.
+I set the direction, projects that answer what job ads ask for, and I answer for the result. The question, the pipeline and
+this text were drafted with an AI assistant (Claude). The part I do by hand goes into [`my-analysis/`](my-analysis): SQL
+answers checked by `check.py`, notes on what caused the big price jumps, and a Power BI report.
+
+**My part is in progress:** 0 of 5 SQL answers so far, notes and report to follow.
 
 Data: Izmir Metropolitan Municipality Open Data Portal, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
