@@ -13,4 +13,4 @@ five SQL answers and a Power BI report on the same database.
 | `notes.md` | What was behind three of the big price jumps | interpretation |
 | `report.pbix` | Power BI report on `data/powerbi/` | data model, DAX |
 
-`python my-analysis/check.py` compares each answer with the expected result and prints a tick or a hint.
+`practice.ipynb` runs in Google Colab without installing anything. `python my-analysis/check.py` compares each answer with the expected result and prints a tick or a hint.

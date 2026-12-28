@@ -29,8 +29,10 @@ def canonical(rows: list[tuple], ordered: bool) -> str:
     return hashlib.sha256("\n".join(lines if ordered else sorted(lines)).encode()).hexdigest()
 
 
-def check(name: str, want: dict) -> str:
-    sql = (HERE / f"{name}.sql").read_text(encoding="utf-8")
+def check(name: str, sql: str | None = None) -> str:
+    """Check one answer: the text given, or the saved file."""
+    want = json.loads((HERE / "expected.json").read_text())[name]
+    sql = (HERE / f"{name}.sql").read_text(encoding="utf-8") if sql is None else sql
     if not re.sub(r"--.*", "", sql).strip(" \n;"):
         return "·  not written yet"
     try:
@@ -51,9 +53,8 @@ def check(name: str, want: dict) -> str:
 
 
 def main() -> int:
-    expected = json.loads((HERE / "expected.json").read_text())
-    names = sys.argv[1:] or list(expected)
-    results = {n: check(n, expected[n]) for n in names}
+    names = sys.argv[1:] or sorted(json.loads((HERE / "expected.json").read_text()))
+    results = {n: check(n) for n in names}
     for n, r in results.items():
         print(f"{n}  {r}")
     return int(any(r.startswith("✗") for r in results.values()))
