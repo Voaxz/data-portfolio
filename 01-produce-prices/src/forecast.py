@@ -64,7 +64,7 @@ def features(lp: pd.DataFrame, sp: pd.DataFrame, h: int) -> pd.DataFrame:
     market_yoy = yoy.median(axis=1)
     level = (lp - lp.shift(1)).median(axis=1).fillna(0).cumsum()
     unchanged = lp.diff().abs() < 1e-9
-    still = unchanged.astype(int).apply(lambda s: s.groupby((s == 0).cumsum()).cumsum())
+    still = unchanged.astype(int).apply(lambda s: s.groupby((s == 0).cumsum().to_numpy()).cumsum())
     parts = {
         "season": seasonal_change(lp, h),
         "momentum1": lp - lp.shift(1),
