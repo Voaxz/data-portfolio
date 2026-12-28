@@ -1,1 +1,31 @@
-# data-portfolio
+# Data portfolio
+
+Projects by a statistics graduate, each built around one real business question and public data.
+The order is not random: I count what open junior data ads ask for and work down that list.
+
+| Project | Question | Result | Skills |
+| --- | --- | --- | --- |
+| [1. When to buy](01-produce-prices) | Where can a hotel kitchen really save on fruit and vegetables? | The season moves a typical price 1.7x; a good forecast saves 1.2% | SQL, Python, forecasting, Excel, dashboard, Power BI |
+
+## What the ads ask for
+
+Share of ads that mention each skill, 28 December 2026: 339 junior jobs in Europe (internships left out) and 83 entry-level
+jobs in Turkey. Script and full table: [`market-scan/`](market-scan).
+
+| Skill | Europe | Turkey |
+| --- | ---: | ---: |
+| Reporting or dashboards | 64% | 80% |
+| SQL | 63% | 36% |
+| Python | 62% | 23% |
+| Excel or MS Office | 34% | 64% |
+| Power BI | 34% | 35% |
+| Statistics (method or degree) | 34% | 39% |
+| Data pipelines or modelling | 33% | 17% |
+| Machine learning | 28% | 5% |
+
+## How it is made
+
+Pipeline code is written with an AI assistant (Claude) and tested. Every project has a `my-analysis/` folder with the part I
+do by hand: SQL answers, interpretation, the Power BI report. Each README says who did what.
+
+Code: MIT. Data keeps the licence of its source, named in each project.

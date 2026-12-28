@@ -1,0 +1,16 @@
+# My part
+
+The pipeline in `src/` was built with an AI assistant (see the project README). The files in this folder are mine:
+five SQL answers and a Power BI report on the same database.
+
+| File | Question | Skill |
+| --- | --- | --- |
+| `q1.sql` | Weekly tomato price in 2025, in date order | filter, join, sort |
+| `q2.sql` | The ten dearest products sold by the kilo in 2025 | aggregate, limit |
+| `q3.sql` | Median 2025 price per product group, and how many products each group has | group by |
+| `q4.sql` | The five sharpest week-on-week rises of tomato, 2019 to 2025 | window function |
+| `q5.sql` | For each month of 2025, the number of products cheaper than in the same month of 2024 | two aggregates joined |
+| `notes.md` | What was behind three of the big price jumps | interpretation |
+| `report.pbix` | Power BI report on `data/powerbi/` | data model, DAX |
+
+`python my-analysis/check.py` compares each answer with the expected result and prints a tick or a hint.

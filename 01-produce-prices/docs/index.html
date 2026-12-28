@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produce buying calendar</title>
+<meta name="claude:search" content="Dashboard of wholesale fruit and vegetable prices at the Izmir market, 2015 to 2026. A coloured calendar shows in which weeks each product is cheap or dear; below it, a price chart with an eight-week forecast, a check for supplier offers, the week's biggest movers and the forecast's track record. Turkish and English.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b20);--ink:light-dark(#22122b,#f2eaf5);--soft:light-dark(#6a5a73,#b6a5c0);--line:light-dark(#e4dce8,#3a2847);--band:light-dark(#2b1338,#2b1338);--panel:light-dark(#f6f2f8,#21122c);--dear:light-dark(#762a83,#d08be0);--cheap:light-dark(#1b7837,#6fd08a);--mark:light-dark(#e5391f,#ff6a4d);--mid:light-dark(#f1edf3,#32223d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px)}p{margin:.5em 0 0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;min-height:44px;padding:0 14px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--band);color:#fff">
+<style>
+header .in{display:grid;gap:22px}header h1{font-size:clamp(34px,6vw,60px);max-width:26ch}header p{color:#d9c9e2;margin:10px 0 0}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:start}.top button{background:none;color:#fff;border-color:#8d74a0}.top button[aria-pressed=true]{background:#fff;color:#2b1338}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;border-top:1px solid #6b4f7e;padding-top:16px}.keys .big{font-size:clamp(34px,6vw,52px)}.keys p{margin:2px 0 0;font-size:15px;line-height:1.3}
+</style>
+<div class="in">
+<div class="top"><h1 data-t="h1">In its dearest week, the same product costs 1.7 times as much</h1>
+<div class="row" role="group" aria-label="Language"><button id="tr" aria-pressed="false">TR</button><button id="en" aria-pressed="true">EN</button></div></div>
+<p data-t="lead" id="lead">What a purchasing desk can really save on fruit and vegetables, from every price bulletin of the Izmir wholesale market since 2015.</p>
+<div class="keys" id="keys"></div>
+</div></header>
+
+<section class="band"><style>
+#map{display:grid;gap:2px;margin-top:14px;position:relative}
+.r{display:grid;grid-template-columns:clamp(116px,22vw,190px) 1fr;gap:10px;align-items:center;border:0;background:none;padding:0;min-height:0;border-radius:3px;text-align:start;width:100%}
+.r span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px}.r canvas{width:100%;height:20px;image-rendering:pixelated;display:block}
+.r[aria-pressed=true]{background:none;color:var(--ink);border:0}.r[aria-pressed=true] span{font-weight:600;color:var(--mark)}
+.axis{font-size:13px;color:var(--soft)}.axis i{display:flex;font-style:normal}.axis b{flex:1;font-weight:400}
+#now{position:absolute;top:22px;bottom:0;border-left:2px solid var(--mark);pointer-events:none}
+#levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 36px;margin-top:26px}#levers p{margin:0}
+.key{height:12px;width:150px;border-radius:2px;background:linear-gradient(90deg,var(--cheap),var(--mid),var(--dear))}#say{min-height:1.6em;font-weight:500}
+</style><div class="in">
+<h2 data-t="calH">When each product is cheap</h2>
+<p data-t="calP">Sorted by cheapest week. Each strip compares a product with its own yearly average, with inflation removed. Tap a product to see its price below.</p>
+<div class="row" style="margin-top:14px"><span data-t="cheap">cheap</span><span class="key"></span><span data-t="dear">dear</span><button id="more" style="margin-inline-start:auto" aria-expanded="false" data-t="more">Show all products</button></div>
+<p id="say" aria-live="polite"></p>
+<div id="map"></div>
+<div id="levers"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)" id="product"><style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;margin-top:18px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#chart{width:100%;height:330px;display:block;touch-action:pan-y}#chart text{fill:var(--soft);font-size:13px}#facts{display:grid;gap:14px;align-content:start}#facts .big{font-size:30px}#facts p{margin:0;font-size:15px}
+#tip{min-height:1.6em}.scale{position:relative;height:34px;margin-top:12px;background:var(--mid);border-radius:4px}.scale u{position:absolute;top:0;bottom:0;background:var(--cheap);opacity:.35}.scale s{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--mark);border-radius:2px}
+</style><div class="in">
+<div class="row"><select id="pick" aria-label="Product"></select><span style="flex:1"></span><span class="row" role="group" aria-label="Range"><button data-r="52">1</button><button data-r="156" aria-pressed="true">3</button><button data-r="999" data-t="all">All</button></span></div>
+<div class="two"><div><h2 id="pname"></h2><p id="tip" class="soft"></p><svg id="chart" role="img"></svg><p class="soft" style="font-size:14px" id="cnote"></p></div>
+<div id="facts"></div></div>
+<h2 style="margin-top:28px;font-size:28px" data-t="offH">Is this offer fair?</h2>
+<div class="row" style="margin-top:12px"><label for="offer" data-t="offL">Supplier's price (TL)</label><input id="offer" type="number" inputmode="decimal" min="0" step="0.5" style="width:130px"><strong id="verdict"></strong></div>
+<div class="scale" id="scale"></div><div class="row soft" style="justify-content:space-between;font-size:14px" id="ends"></div>
+</div></section>
+
+<section class="band"><style>
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px}.bar{display:grid;grid-template-columns:minmax(0,130px) 1fr 58px;gap:10px;align-items:center;margin-top:10px}.bar div{height:18px;border-radius:0 4px 4px 0}.bar b{font-weight:600;text-align:end;font-variant-numeric:tabular-nums}.bar span{line-height:1.25}
+.h{margin-top:16px}.h .bar{margin-top:3px}
+</style><div class="in pair">
+<div><h2 data-t="movH">What moved this week</h2><p data-t="movP"></p><div id="movers"></div></div>
+<div><h2 data-t="fcH">How far to trust the forecast</h2><p data-t="fcP"></p><div id="scores"></div><p data-t="fcN" class="soft"></p></div>
+</div></section>
+
+<footer class="band" style="background:var(--band);color:#e7dbee"><div class="in"><h2 style="color:#fff" data-t="abH">Where the numbers come from</h2>
+<p data-t="ab1"></p><p data-t="ab2"></p><p data-t="ab3"></p>
+<p><a href="https://acikveri.bizizmir.com" data-t="src">Izmir Metropolitan Municipality Open Data Portal, CC BY 4.0</a></p></div></footer>
+
+<script>
+{
+const T={
+en:{h1:'In its dearest week, the same product costs {s} times as much',lead:'What a purchasing desk can really save on fruit and vegetables, from {n} quoted prices of the Izmir wholesale market, 2015 to {d}.',
+k:[['{s}×','season','Dearest against cheapest week of the year for a typical product. {o} of {m} products triple or more.'],['{w}×','same-day range','Highest against lowest quote for one product on one day in {y}. It mixes quality with bargaining.'],['{r}','timing','Saved by buying four weeks ahead when the forecast says so, on {q} products that keep. Perfect foresight would save {p}.']],
+calH:'When each product is cheap',calP:'Sorted by cheapest week. Each strip compares a product with its own yearly average, with inflation removed. Tap a product to see its price below.',cheap:'cheap',dear:'dear',more:'Show all products',less:'Show fewer',
+mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now:'this week',wk:'week {w}: {v}',up:'{p} above its average',dn:'{p} below its average',
+all:'All',yr:' yr',unit:{kg:'kg',piece:'piece',bunch:'bunch'},range:"this week's quotes, TL per {u}",yoy:'on the same week last year',in4:'expected in 4 weeks, likely between {a} and {b}',best:'cheapest around week {c}, dearest around week {e}: {r} times the price',none:'no quote this week',
+cn:'Weekly median, TL per {u}. Dashed: forecast; band: 80% interval.',cnl:' Log scale, because prices rose many times over.',offH:'Is this offer fair?',offL:"Supplier's price (TL)",
+ver:["Below this week's range: ask about quality and weight","In the lower half of this week's range","In the upper half of this week's range","{p} above this week's highest quote"],
+movH:'What moved this week',movP:'Change of the weekly price against last week. Bold: larger than 95% of the product\'s own past moves.',fcH:'How far to trust the forecast',fcP:'Average error, tested year by year on 2019 to 2026 with models that had not seen that year.',nc:'no change',md:'forecast',wa:['1 week ahead','{h} weeks ahead'],
+fcN:"One week ahead, today's price is as good a guess as the model. The 80% band held the real price in {a} to {b} of cases.",
+abH:'Where the numbers come from',ab1:"The market publishes one low and one high quote per product on working days. Its published average is only the midpoint of the two, so nothing here is a traded average.",ab2:'Four bulletins issued on public holidays jumped for a single day and came back to the old price. They are excluded, as are single typing errors.',ab3:'Seasonal strips are medians over the years; forecasts come from a gradient boosting model on past seasonal moves, momentum and the market level.',src:'Izmir Metropolitan Municipality Open Data Portal, CC BY 4.0'},
+tr:{h1:'Aynı ürün en pahalı haftasında {s} kat fiyata satılıyor',lead:'Bir satın alma ekibi sebze meyvede gerçekte nereden tasarruf eder? İzmir halinin 2015\'ten {d}\'ya kadar ilan ettiği {n} fiyat.',
+k:[['{s}×','mevsim','Tipik bir üründe yılın en pahalı haftası ile en ucuz haftası arasındaki fark. {m} üründen {o} tanesi üçe katlıyor.'],['{w}×','gün içi aralık','{y} yılında aynı gün aynı ürüne verilen en yüksek ve en düşük fiyat. İçinde kalite farkı da var, pazarlık da.'],['{r}','zamanlama','Dayanıklı {q} üründe tahmin "artacak" deyince dört haftalık almanın kazancı. Geleceği tam bilsen {p} olurdu.']],
+calH:'Hangi ürün ne zaman ucuz',calP:'En ucuz haftasına göre sıralı. Her şerit ürünü kendi yıllık ortalamasıyla karşılaştırır, enflasyon ayıklanmıştır. Fiyatını görmek için ürüne dokun.',cheap:'ucuz',dear:'pahalı',more:'Bütün ürünler',less:'Daha az göster',
+mon:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],now:'bu hafta',wk:'{w}. hafta: {v}',up:'ortalamasının {p} üstünde',dn:'ortalamasının {p} altında',
+all:'Hepsi',yr:' yıl',unit:{kg:'kg',piece:'adet',bunch:'bağ'},range:'bu hafta ilan edilen aralık, TL/{u}',yoy:'geçen yılın aynı haftasına göre',in4:'4 hafta sonra beklenen; büyük olasılıkla {a} ile {b} arası',best:'en ucuz {c}. hafta civarı, en pahalı {e}. hafta civarı: fiyat {r} katı',none:'bu hafta fiyat yok',
+cn:'Haftalık ortanca, TL/{u}. Kesikli çizgi: tahmin; bant: %80 aralığı.',cnl:' Fiyatlar kat kat arttığı için logaritmik ölçek.',offH:'Bu teklif makul mü?',offL:'Tedarikçinin fiyatı (TL)',
+ver:['Bu haftanın aralığının altında: kaliteyi ve gramajı sor','Bu haftanın aralığının alt yarısında','Bu haftanın aralığının üst yarısında','Bu haftanın en yüksek fiyatının {p} üstünde'],
+movH:'Bu hafta ne değişti',movP:'Haftalık fiyatın geçen haftaya göre değişimi. Kalın yazılanlar, ürünün geçmişteki hareketlerinin %95\'inden büyük.',fcH:'Tahmine ne kadar güvenilir',fcP:'Ortalama hata. 2019-2026 arasında her yıl, o yılı görmemiş modellerle sınandı.',nc:'değişmez',md:'tahmin',wa:['1 hafta sonrası','{h} hafta sonrası'],
+fcN:'Bir hafta sonrası için bugünkü fiyat, model kadar iyi bir tahmin. %80 aralığı gerçek fiyatı {a} ile {b} arasında bir oranda içerdi.',
+abH:'Sayılar nereden geliyor',ab1:'Hal, iş günlerinde her ürün için bir en düşük bir de en yüksek fiyat ilan ediyor. Bültendeki "ortalama" bu ikisinin ortası; yani buradaki hiçbir sayı satış ortalaması değil.',ab2:'Resmî tatilde yayımlanmış dört bültende fiyatlar tek gün sıçrayıp eski haline dönmüş. Bunlar ve tek tük yazım hataları hesaba girmedi.',ab3:'Mevsim şeritleri yılların ortancası. Tahmin; geçmiş mevsim hareketi, son haftaların ivmesi ve piyasa düzeyiyle çalışan bir gradyan artırma modelinden geliyor.',src:'İzmir Büyükşehir Belediyesi Açık Veri Portalı, CC BY 4.0'}};
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+let L=(()=>{try{const s=localStorage.getItem('lang');if(s)return s}catch{}return (navigator.language||'').startsWith('tr')?'tr':'en'})();
+let D,P=[],cur,range=156,all=false;
+const f=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??''),loc=()=>L==='tr'?'tr-TR':'en-GB';
+const num=(x,d=0)=>x.toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d}),pct=(x,d=0)=>L==='tr'?'%'+num(100*x,d):num(100*x,d)+'%';
+const tl=x=>num(x,x<20?1:0),sgn=x=>(x>0?'+':'−')+pct(Math.abs(x)),name=p=>p[L];
+const date=i=>{const[y,m,d]=D.start.split('-').map(Number);return new Date(y,m-1,d+7*i)};
+const week=d=>{const t=new Date(d);t.setDate(t.getDate()+3-(t.getDay()+6)%7);const j=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-j)/864e5-3+(j.getDay()+6)%7)/7)};
+const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return (c.match(/[\d.]+/g)||[]).slice(0,3).map(Number)};
+const el=(t,a={},s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;return e};
+
+function words(){
+ const t=T[L],y=D.last_day.slice(0,4),o={s:num(D.season_median,1),o:D.season_over3,m:D.season_n,w:num(D.spread,1),y,r:pct(D.rule.rule,1),q:D.rule.products,p:pct(D.rule.perfect,1),n:num(D.prices),d:y,
+  a:pct(Math.min(...D.scores.map(s=>s.interval_coverage))),b:pct(Math.max(...D.scores.map(s=>s.interval_coverage)))};
+ document.documentElement.lang=L;for(const e of document.querySelectorAll('[data-t]'))e.textContent=f(t[e.dataset.t],o);
+ $('more').textContent=all?t.less:t.more;$('tr').ariaPressed=L==='tr';$('en').ariaPressed=L==='en';
+ $('keys').replaceChildren(...t.k.map(([a,b])=>{const d=document.createElement('div'),x=document.createElement('div'),p=document.createElement('p');x.className='big';x.textContent=f(a,o);p.textContent=b;d.append(x,p);return d}));
+ $('levers').replaceChildren(...t.k.map(([a,b,c])=>{const p=document.createElement('p'),s=document.createElement('strong');s.textContent=f(a,o)+' '+b+'. ';p.append(s,f(c,o));return p}));
+ document.querySelectorAll('[data-r]').forEach(b=>{if(b.dataset.r!=='999')b.textContent=b.dataset.r/52+t.yr;b.ariaPressed=+b.dataset.r===range});
+}
+function map(){
+ const t=T[L],lo=css('--cheap'),mid=css('--mid'),hi=css('--dear'),m=$('map');
+ const base=['Domates','Salatalık','Sivri Biber','Patlıcan (Uzun)','Taze Kabak','Patates','Kuru Soğan','Kuru Sarımsak','Havuç','Limon','Elma (Golden)','Muz (Yerli)','Çilek','Karpuz','Kavun','Portakal','Mandalina','Ispanak','Brokoli','Karnabahar','Beyaz Lahana','Marul','Fasulye (Çalı)','Mantar','Pırasa','Nar','Maydanoz','Kiraz'];
+ const list=P.filter(p=>all||base.includes(p.tr)).sort((a,b)=>a.cheap-b.cheap||name(a).localeCompare(name(b),L));
+ const ax=document.createElement('div');ax.className='r axis';ax.append(document.createElement('span'));const i=document.createElement('i');t.mon.forEach((q,j)=>{const b=document.createElement('b');b.textContent=innerWidth<620?q[0]:q;i.append(b)});ax.append(i);
+ m.replaceChildren(ax,...list.map(p=>{
+  const b=document.createElement('button');b.className='r';b.ariaPressed=p===cur;const s=document.createElement('span');s.textContent=name(p);const c=document.createElement('canvas');c.width=52;c.height=1;
+  const g=c.getContext('2d');p.season.forEach((v,x)=>{const z=v==null?0:Math.max(-1,Math.min(1,v/.62)),e=z<0?lo:hi,k=Math.abs(z)**.8;g.fillStyle=v==null?'transparent':`rgb(${mid.map((q,j)=>Math.round(q+(e[j]-q)*k))})`;g.fillRect(x,0,1,1)});
+  const at=ev=>{const r=c.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left)/r.width*52);if(x>=0&&x<52&&p.season[x]!=null){const q=Math.exp(p.season[x])-1;$('say').textContent=name(p)+', '+f(t.wk,{w:x+1,v:f(q>=0?t.up:t.dn,{p:pct(Math.abs(q))})})}};
+  b.onpointermove=at;b.onclick=ev=>{at(ev);cur=p;$('pick').value=p.id;for(const r of m.querySelectorAll('button'))r.ariaPressed=r===b;product();$('product').scrollIntoView({behavior:'smooth'})};b.append(s,c);return b}));
+ const n=document.createElement('div');n.id='now';m.append(n);const c=m.querySelector('canvas');if(c)n.style.left=c.offsetLeft+(Math.min(52,week(date(D.weeks-1)))-.5)/52*c.offsetWidth+'px';
+ $('say').textContent='';$('say').append(Object.assign(document.createElement('span'),{textContent:'│ ',style:'color:var(--mark)'}),t.now);
+}
+function product(){
+ const t=T[L],p=cur,u=t.unit[p.now?.unit||'kg'],F=$('facts');$('pname').textContent=name(p);
+ const rows=[];if(p.now){rows.push([tl(p.now.lo)+' – '+tl(p.now.hi),f(t.range,{u})]);if(p.now.yoy!=null)rows.push([sgn(p.now.yoy),t.yoy]);const q=(p.f||[]).find(a=>a[0]===4);if(q)rows.push([tl(q[1])+' TL',f(t.in4,{a:tl(q[2]),b:tl(q[3])})])}else rows.push(['–',t.none]);
+ rows.push([num(p.ratio,1)+'×',f(t.best,{c:p.cheap,e:p.dear,r:num(p.ratio,1)})]);
+ F.replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div'),x=document.createElement('div'),q=document.createElement('p');x.className='big';x.textContent=a;q.textContent=b;d.append(x,q);return d}));
+ $('offer').value=p.now?Math.round(p.now.hi*1.1*2)/2:'';offer();draw();
+}
+function offer(){
+ const n=cur.now,v=parseFloat($('offer').value),t=T[L];if(!n||!(v>0)){$('verdict').textContent=n?'':t.none;$('scale').replaceChildren();$('ends').replaceChildren();return}
+ $('verdict').textContent=v<n.lo?t.ver[0]:v<=n.mid?t.ver[1]:v<=n.hi?t.ver[2]:f(t.ver[3],{p:pct(v/n.hi-1)});
+ const a=Math.min(n.lo,v)*.85,b=Math.max(n.hi,v)*1.08,x=q=>100*(q-a)/(b-a),z=document.createElement('u'),s=document.createElement('s');z.style.cssText=`left:${x(n.lo)}%;width:${x(n.hi)-x(n.lo)}%`;s.style.left=`calc(${x(v)}% - 2px)`;$('scale').replaceChildren(z,s);
+ $('ends').replaceChildren(...[tl(n.lo)+' TL',tl(n.hi)+' TL'].map((q,i)=>Object.assign(document.createElement('span'),{textContent:q,style:`position:relative;${i?'margin-inline-end:'+(100-x(n.hi))+'%':'margin-inline-start:'+x(n.lo)+'%'}`})));
+}
+function draw(){
+ const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W||!cur)return;const n=D.weeks,from=Math.max(0,n-range),log=range>200,fc=range>200?[]:(cur.f||[]),t=T[L],m={l:44,r:14,t:10,b:26},end=n-1+(fc.length?8:0);
+ const pts=cur.p.map((v,i)=>[i,v]).filter(([i,v])=>i>=from&&v!=null),ys=pts.map(q=>q[1]).concat(fc.map(q=>q[3])),top=Math.max(...ys)*1.05,bot=log?Math.min(...ys)*.9:0;
+ const x=i=>m.l+(i-from)/(end-from)*(W-m.l-m.r),y=v=>log?H-m.b-Math.log(v/bot)/Math.log(top/bot)*(H-m.t-m.b):H-m.b-v/top*(H-m.t-m.b);s.replaceChildren();
+ const step=[.5,1,2,5,10,20,25,50,100,200,250].find(q=>top/q<=5)||500,tk=log?[.25,.5,1,2,5,10,20,50,100,200,500].filter(q=>q>bot&&q<top):Array.from({length:Math.floor(top/step)},(_,i)=>(i+1)*step);
+ for(const v of tk){s.append(el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'var(--line)'}),el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end'},num(v,v<1?2:0)))}
+ let seen='';for(let i=from;i<n;i++){const d=date(i),k=range<=52?d.getMonth():d.getFullYear();if(k!==seen){if(seen!==''&&(range>52||k%2===0)&&(range<200||k%2===0||W>700))s.append(el('text',{x:x(i),y:H-6,'text-anchor':'middle'},range<=52?t.mon[k]:k));seen=k}}
+ let d='',last=-9;for(const[i,v]of pts){d+=(i-last>3?'M':'L')+x(i).toFixed(1)+' '+y(v).toFixed(1);last=i}
+ if(fc.length&&pts.length){const z=pts.at(-1),A=[[0,z[1],z[1],z[1]],...fc];s.append(el('path',{d:'M'+A.map(a=>x(n-1+a[0])+' '+y(a[3])).join('L')+'L'+A.slice().reverse().map(a=>x(n-1+a[0])+' '+y(a[2])).join('L')+'Z',fill:'var(--dear)',opacity:.2}),el('path',{d:'M'+A.map(a=>x(n-1+a[0])+' '+y(a[1])).join('L'),fill:'none',stroke:'var(--dear)','stroke-width':2,'stroke-dasharray':'5 4'}))}
+ s.append(el('path',{d,fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-linejoin':'round'}));
+ const c=el('line',{y1:m.t,y2:H-m.b,stroke:'var(--mark)',opacity:0}),o=el('circle',{r:5,fill:'var(--mark)',stroke:'var(--panel)','stroke-width':2,opacity:0});s.append(c,o);
+ const u=t.unit[cur.now?.unit||'kg'],show=q=>{$('tip').textContent=date(q[0]).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})+': '+tl(q[1])+' TL/'+u};if(pts.length)show(pts.at(-1));
+ s.onpointermove=e=>{if(!pts.length)return;const X=e.clientX-s.getBoundingClientRect().left,q=pts.reduce((a,b)=>Math.abs(x(b[0])-X)<Math.abs(x(a[0])-X)?b:a);c.setAttribute('x1',x(q[0]));c.setAttribute('x2',x(q[0]));o.setAttribute('cx',x(q[0]));o.setAttribute('cy',y(q[1]));c.setAttribute('opacity',.6);o.setAttribute('opacity',1);show(q)};
+ s.setAttribute('aria-label',name(cur));$('cnote').textContent=f(t.cn,{u})+(log?t.cnl:'');
+}
+function lists(){
+ const t=T[L],bar=(a,w,c,b,bold)=>{const r=document.createElement('div'),s=document.createElement(bold?'strong':'span'),d=document.createElement('div'),v=document.createElement('b');r.className='bar';s.textContent=a;d.style.cssText=`width:${Math.max(1.5,w)}%;background:${c}`;v.textContent=b;r.append(s,d,v);return r};
+ const mx=Math.max(...D.movers.map(m=>Math.abs(m.wow)));$('movers').replaceChildren(...D.movers.map(m=>bar(m['name_'+L],100*Math.abs(m.wow)/mx,m.wow>0?'var(--dear)':'var(--cheap)',sgn(m.wow),m.unusual)));
+ const e=Math.max(...D.scores.map(s=>s.no_change));$('scores').replaceChildren(...D.scores.filter(s=>[1,4,8].includes(s.weeks_ahead)).map(s=>{const g=document.createElement('div');g.className='h';g.append(Object.assign(document.createElement('strong'),{textContent:f(t.wa[+(s.weeks_ahead>1)],{h:s.weeks_ahead})}),bar(t.nc,100*s.no_change/e,'var(--soft)',pct(s.no_change)),bar(t.md,100*s.model/e,'var(--dear)',pct(s.model)));return g}));
+}
+function render(){words();const s=$('pick');s.replaceChildren(...P.slice().sort((a,b)=>name(a).localeCompare(name(b),L)).map(p=>Object.assign(document.createElement('option'),{value:p.id,textContent:name(p)})));s.value=cur.id;map();product();lists()}
+fetch('data.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+ [D,...P]=j;cur=P.find(p=>p.tr==='Domates')||P[0];render();
+ for(const l of['tr','en'])$(l).onclick=()=>{L=l;try{localStorage.setItem('lang',l)}catch{}render()};
+ $('more').onclick=()=>{all=!all;$('more').ariaExpanded=all;$('more').textContent=T[L][all?'less':'more'];map()};
+ $('pick').onchange=e=>{cur=P.find(p=>p.id==e.target.value);map();product()};$('offer').oninput=offer;
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(q=>q.ariaPressed=q===b);draw()});
+ const chartRO=new ResizeObserver(()=>draw());chartRO.observe($('chart'));let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;map()}});
+ const themeMO=new MutationObserver(()=>map());themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',map);
+}).catch(e=>{$('lead').textContent='data.json could not be loaded ('+e+'). Open the page through a web server.'});
+}
+</script>
+</body>
+</html>

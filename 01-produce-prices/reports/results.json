@@ -1,0 +1,59 @@
+{
+ "last_day": "2026-12-25",
+ "days": 3047,
+ "prices": 281477,
+ "season_median": 1.728,
+ "season_over3": 12,
+ "season_n": 81,
+ "spread": 1.867,
+ "rule": {
+  "rule": 0.0122,
+  "always4": 0.0094,
+  "perfect": 0.0463,
+  "products": 14.0
+ },
+ "scores": {
+  "1": {
+   "no_change": 0.0945,
+   "model": 0.0943,
+   "gain_vs_no_change": 0.0021,
+   "interval_coverage": 0.7834
+  },
+  "2": {
+   "no_change": 0.1481,
+   "model": 0.1438,
+   "gain_vs_no_change": 0.0289,
+   "interval_coverage": 0.7845
+  },
+  "3": {
+   "no_change": 0.1929,
+   "model": 0.1806,
+   "gain_vs_no_change": 0.0639,
+   "interval_coverage": 0.7831
+  },
+  "4": {
+   "no_change": 0.2326,
+   "model": 0.2102,
+   "gain_vs_no_change": 0.0963,
+   "interval_coverage": 0.7797
+  },
+  "8": {
+   "no_change": 0.3674,
+   "model": 0.3007,
+   "gain_vs_no_change": 0.1816,
+   "interval_coverage": 0.773
+  }
+ },
+ "build_log": {
+  "rows_read": 281913,
+  "duplicates": 5,
+  "missing_or_zero": 0,
+  "low_high_swapped": 17,
+  "rows_kept": 281908,
+  "excluded: bad bulletin": 359,
+  "excluded: one-bulletin spike": 59,
+  "excluded: far from local median": 13,
+  "products": 205,
+  "days": 3047
+ }
+}

@@ -1,0 +1,206 @@
+﻿product_id,name_tr,name_en,product_group,unit,storable
+1,Ayva,Quince,fruit,kg,False
+2,Armut (Santa Maria),Pear (Santa Maria),fruit,kg,False
+3,Elma (Diğer),Apple (other),fruit,kg,False
+5,Çilek,Strawberry,fruit,kg,False
+6,Elma (Amasya),Apple (Amasya),fruit,kg,False
+7,Elma (Starking),Apple (Starking),fruit,kg,True
+8,Can Erik,Green plum,fruit,kg,False
+9,Erik (Mürdüm),Erik (Mürdüm),fruit,kg,False
+10,Greyfurt,Grapefruit,fruit,kg,False
+11,Kavun,Melon,vegetable,kg,False
+12,Karpuz,Watermelon,vegetable,kg,False
+13,Elma Gala,Elma Gala,fruit,kg,False
+14,İncir (Aydın),İncir (Aydın),fruit,kg,False
+15,Nar,Pomegranate,fruit,kg,False
+16,Kiraz,Cherry,fruit,kg,False
+17,Kayısı,Apricot,fruit,kg,False
+19,Kestane,Chestnut,fruit,kg,False
+20,Yenidünya,Loquat,fruit,kg,False
+21,Mandalina,Mandarin,fruit,kg,False
+22,Muz (Yerli),Banana (domestic),fruit,kg,False
+23,Çağla,Green almond,fruit,kg,False
+24,Siyah Üzüm (Enfes),Siyah Üzüm (Enfes),fruit,kg,False
+25,Erik (Diğer),Plum (other),fruit,kg,False
+26,Üzüm (Razakı),Üzüm (Razakı),fruit,kg,False
+27,Vişne,Sour cherry,fruit,kg,False
+28,Kızılcık,Kızılcık,fruit,kg,False
+29,Portakal,Orange,fruit,kg,False
+30,Portakal (Valencia),Orange (Valencia),fruit,kg,False
+31,Kivi (İthal),Kiwi (imported),imported,kg,False
+32,Limon (Kasa),Lemon (crate),fruit,kg,False
+33,Limon,Lemon,fruit,kg,True
+34,Maydanoz,Parsley,herb,bunch,False
+35,Dereotu,Dill,herb,bunch,False
+36,Roka,Rocket,herb,bunch,False
+37,Tere,Cress,herb,bunch,False
+38,Nane,Mint,herb,bunch,False
+39,Kiraz (Napolyon),Cherry (Napoleon),fruit,kg,False
+40,İncir (Bardacık),İncir (Bardacık),fruit,kg,False
+41,İncir,Fig,fruit,kg,False
+42,Papaz Eriği,Plum (Papaz),fruit,kg,False
+43,Erik (Anjelika),Plum (Angelica),fruit,kg,False
+44,Üzüm (Sultaniye),Sultana grapes,fruit,kg,False
+45,Elma Granny Smith (İyi Tarım),Apple Granny Smith (good practice),fruit,kg,False
+46,Elma (Golden),Apple (Golden),fruit,kg,True
+47,Armut (Diğer),Pear (other),fruit,kg,False
+48,Kavun (Sera),Melon (greenhouse),vegetable,kg,False
+49,Beyaz Nektarin,White nectarine,fruit,kg,False
+50,Mandalina (Klementin),Mandalina (Klementin),fruit,kg,False
+52,Avakado,Avocado,imported,piece,False
+53,Ananas,Pineapple,imported,piece,False
+54,Muz (İthal),Banana (imported),imported,kg,False
+55,Hindistan Cevizi,Coconut,imported,piece,False
+56,Portakal (Finike),Orange (Finike),fruit,kg,False
+57,Nektarin,Nectarine,fruit,kg,False
+58,Brokoli,Broccoli,vegetable,kg,False
+61,Cennet Elması,Persimmon,fruit,kg,False
+62,Portakal (Sıkmalık),Orange (juicing),fruit,kg,False
+64,Şeftali,Peach,fruit,kg,False
+65,Kiraz (Salihli),Kiraz (Salihli),fruit,kg,False
+66,Muşmula,Medlar,fruit,kg,False
+67,Reyhan,Basil,herb,piece,False
+68,Üzüm (Muhtelif),Grapes (mixed),fruit,kg,False
+101,Bakla,Broad beans,vegetable,kg,False
+102,Bamya,Okra,vegetable,kg,False
+104,Börülce,Black-eyed peas (fresh),vegetable,kg,False
+105,Bezelye,Peas,vegetable,kg,False
+106,Sivri Biber,Pepper (Sivri),vegetable,kg,False
+107,Dolmalık Biber,Pepper (stuffing),vegetable,kg,False
+108,Domates Tarla,"Tomato (field, old code)",vegetable,kg,False
+109,Enginar,Artichoke,vegetable,piece,False
+110,Fasulye (Ayşe),Green beans (Ayşe),vegetable,kg,False
+111,Fasulye (Çalı),Green beans (Çalı),vegetable,kg,False
+112,Barbunya (Taze),Fresh borlotti beans,vegetable,kg,False
+113,Havuç,Carrot,vegetable,kg,True
+114,Ispanak,Spinach,vegetable,kg,False
+115,Taze Kabak,Courgette,vegetable,kg,False
+116,Bal Kabağı,Pumpkin,vegetable,kg,True
+117,Kereviz,Celeriac,vegetable,kg,False
+118,Marul,Romaine lettuce,vegetable,piece,False
+119,Salatalık Torba,Cucumber (bag),vegetable,kg,False
+121,Patlıcan (Uzun),Aubergine (long),vegetable,kg,False
+122,Patlıcan (Topan),Aubergine (globe),vegetable,kg,False
+123,Patates,Potato,vegetable,kg,True
+124,Pancar,Beetroot,vegetable,kg,True
+125,Taze Soğan,Spring onion,vegetable,kg,False
+126,Kuru Soğan,Onion (dry),vegetable,kg,True
+127,Kırmızı Lahana,Red cabbage,vegetable,kg,True
+128,Karnabahar,Cauliflower,vegetable,kg,False
+129,Kırmızı Turp,Red radish,vegetable,kg,False
+130,Mısır (Koçan),Corn on the cob,fruit,piece,False
+131,Semizotu,Purslane,vegetable,piece,False
+133,Yaprak Taze,Yaprak Taze,vegetable,kg,False
+134,Yaprak Salamura,Vine leaves (brined),vegetable,kg,False
+135,Taze Sarımsak,Fresh garlic,vegetable,kg,False
+136,Kuru Sarımsak,Garlic (dry),vegetable,kg,True
+137,Patates (Çalma),Potato (Çalma),vegetable,kg,True
+138,Çarliston Biber,Pepper (Charleston),vegetable,kg,False
+139,Aysberg,Iceberg lettuce,vegetable,piece,False
+140,Mantar,Mushroom,vegetable,kg,False
+141,Kırmızı Soğan,Red onion,vegetable,kg,True
+142,Kırmızı Biber,Red pepper,vegetable,kg,False
+145,Beyaz Lahana,White cabbage,vegetable,kg,True
+146,Pırasa,Leek,vegetable,kg,False
+147,Pazı,Chard,vegetable,piece,False
+148,Acı Biber (Kıl),Chilli pepper,vegetable,kg,False
+153,Brüksel Lahanası,Brussels sprouts,vegetable,kg,False
+159,Salatalık,Cucumber,vegetable,kg,False
+161,Salkım Domates,Tomato (vine),vegetable,kg,False
+173,Siyah Turp,Siyah Turp,vegetable,kg,False
+174,Kıvırcık,Curly lettuce,vegetable,piece,False
+175,Acur,Armenian cucumber,vegetable,kg,False
+179,Yerelması,Jerusalem artichoke,vegetable,kg,False
+180,Şalgam,Şalgam,vegetable,kg,False
+184,Cibez,Cibez,vegetable,kg,False
+185,Deniz Börülcesi,Samphire,vegetable,piece,False
+186,Dut,Dut,fruit,kg,False
+189,Kayısı Tokalı,Kayısı Tokalı,fruit,kg,False
+190,Kayısı (Iğdır),Kayısı (Iğdır),fruit,kg,False
+193,Kelek,Kelek,vegetable,kg,False
+194,Mango,Mango,imported,piece,False
+199,Armut (Deveci),Pear (Deveci),fruit,kg,False
+208,Lolorosso,Lollo rosso,vegetable,piece,False
+213,Biber Cin,Biber Cin,vegetable,kg,False
+222,Cherry Domates,Cherry tomato,vegetable,kg,False
+224,Turp Fındık,Radish,vegetable,piece,False
+228,Salçalık Domates (Rio),"Tomato (paste, Rio)",vegetable,kg,False
+229,Beef Domates,Beef tomato,vegetable,kg,False
+231,Kivi,Kiwi (domestic),fruit,kg,False
+232,Zencefil,Ginger,imported,kg,False
+236,Kaliforniya Biberi,California pepper,imported,kg,False
+245,Pitahaya,Pitahaya,imported,piece,False
+255,Üzüm Red Globe,Red Globe grapes,fruit,kg,False
+256,Kavun İthal,Kavun İthal,imported,kg,False
+384,Elma (Granny Smith),Apple (Granny Smith),fruit,kg,True
+1400,Elma Starking (İthal),Apple Starking (imported),imported,kg,False
+1401,Salatalık (Silor),Cucumber (Silor),vegetable,kg,False
+1402,Limon (Mayer),Lemon (Mayer),fruit,kg,False
+1403,Hünnap,Hünnap,fruit,kg,False
+1405,Pomelo,Pomelo,imported,piece,False
+1406,Elma Arjantin,Apple (Argentine),fruit,kg,False
+1419,Sarımsak (İthal),Garlic (imported),imported,kg,False
+1428,Portakal (Washington),Orange (Washington),fruit,kg,False
+1461,Armut Akça,Pear (Akça),fruit,kg,False
+1466,Salatalık Kornişon,Gherkin,vegetable,kg,False
+1486,Siyah İncir,Siyah İncir,fruit,kg,False
+1496,Beyaz Üzüm,White grapes,fruit,kg,False
+1497,Biber Şili,Biber Şili,vegetable,kg,False
+1498,Biber Meksika,Mexican pepper,vegetable,kg,False
+1499,Enginar(canak),Enginar(canak),vegetable,kg,False
+1500,Siyah Üzüm,Black grapes,fruit,kg,False
+1501,Kayısı Malatya,Kayısı Malatya,fruit,kg,False
+1503,Alabaş,Alabaş,vegetable,kg,False
+1505,Turp Japon,Turp Japon,vegetable,kg,False
+1506,Üzüm İthal,Üzüm İthal,imported,kg,False
+1513,Biber Jalepeno,Biber Jalepeno,vegetable,kg,False
+1514,Biber Salçalık,Biber Salçalık,vegetable,kg,False
+1515,Mandalina (Satsuma),Mandarin (Satsuma),fruit,kg,False
+1516,Badem Çağla(datça),Badem Çağla(datça),fruit,kg,False
+1517,Malatya Kayısısı,Malatya Kayısısı,fruit,kg,False
+1518,Elma Muhtelif,Apple (mixed),fruit,kg,False
+1521,Limon Yatak,Limon Yatak,fruit,kg,False
+1524,Limon Kasa (Eski),Limon Kasa (Eski),fruit,kg,False
+1525,Mandalina Murkot,Mandalina Murkot,fruit,kg,False
+1526,Domates Salkım (İyi Tarım),Vine tomato (good practice),vegetable,kg,False
+1528,Mantar (Paket 400gr),Mushroom (400 g pack),vegetable,piece,False
+1529,Pembe Domates,Pink tomato,vegetable,kg,False
+1530,Havuç (Takoz),Carrot (Takoz),vegetable,kg,False
+1531,Limon Enter,Limon Enter,fruit,kg,False
+1532,Limon (Lamas),Lemon (Lamas),fruit,kg,False
+1533,Salkım Domates (Kutu),Domates Salkım(kutu),vegetable,kg,False
+1542,Kayısı Şekerpare,Kayısı Şekerpare,fruit,kg,False
+1546,Patates Eski(yıkanmamış),Patates Eski(yıkanmamış),vegetable,kg,False
+1547,Taze Patates,New potato,vegetable,kg,False
+1549,Domates Tarla,Domates Tarla,vegetable,kg,False
+1551,Mantar (İstiridye),Oyster mushroom,vegetable,kg,False
+1553,Mandalina(takoz),Mandalina(takoz),fruit,kg,False
+1554,Köy Biberi (Mazo),Pepper (village),vegetable,kg,False
+1556,Kavun Diğer (İyi Tarım),Melon (good practice),vegetable,kg,False
+1557,Karpuz (2. sınıf),Karpuz (2. sınıf),vegetable,kg,False
+1558,Biber Kırmızı(tarla),Biber Kırmızı(tarla),vegetable,kg,False
+1559,Beyaz İncir,Beyaz İncir,fruit,kg,False
+1560,Kara Lahana,Black kale,vegetable,kg,False
+1561,Fasulye Cino,Fasulye Cino,vegetable,kg,False
+1562,Elma Fuji,Apple (Fuji),fruit,kg,False
+1563,Turp Beyaz,Turp Beyaz,vegetable,kg,False
+1567,Domates (Kokteyl),Domates (Kokteyl),vegetable,kg,False
+1573,Biber Sivri (Diğer),Biber Sivri (Diğer),vegetable,kg,False
+1574,Domates Ayaş,Domates Ayaş,vegetable,kg,False
+1575,Havuç Beypazarı,Havuç Beypazarı,vegetable,kg,False
+1576,Kavun Kırkağaç,Kavun Kırkağaç,vegetable,kg,False
+1577,Salatalık Diğer,Salatalık Diğer,vegetable,kg,False
+1578,Soğan Mor,Soğan Mor,vegetable,kg,False
+1579,Turp Diğer,Turp Diğer,vegetable,kg,False
+1580,Salatalık Çengelköy,Salatalık Çengelköy,vegetable,kg,False
+1582,Portakal Diğer,Portakal Diğer,fruit,kg,False
+1583,Mandalina Diğer,Mandalina Diğer,fruit,kg,False
+1585,Domates Diğer (İyi Tarım),Tomato (good practice),vegetable,kg,False
+1586,Biber Çarliston (İyi Tarım),Pepper Charleston (good practice),vegetable,kg,False
+1587,Mantar (İyi Tarım),Mushroom (good practice),vegetable,kg,False
+1588,Salatalık (İyi Tarım),Cucumber (good practice),vegetable,kg,False
+1591,Beef Domates (İyi Tarım),Beef tomato (good practice),vegetable,kg,False
+1594,Pembe Domates (İyi Tarım),Pink tomato (good practice),vegetable,kg,False
+1596,Domates,Tomato,vegetable,kg,False
+1601,Üzüm Kavacık,Üzüm Kavacık,fruit,kg,False
+1602,Çarliston Biber (Diğer),Pepper Charleston (other),vegetable,kg,False
