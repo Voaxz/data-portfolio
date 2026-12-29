@@ -21,7 +21,7 @@ def con():
 
 def test_weekly_price_is_the_median_of_the_days(con):
     f = con.execute("select day, product_id, mid from fact_price where product_id in (126, 159, 1596)").df()
-    f["week"] = f["day"] - pd.to_timedelta(f["day"].dt.weekday, unit="D")
+    f["week"] = f["day"] - pd.to_timedelta(f["day"].dt.day_of_week, unit="D")
     want = f.groupby(["product_id", "week"])["mid"].median().reset_index()
     got = con.execute("select product_id, week, price from mart_weekly where product_id in (126, 159, 1596) order by 1, 2").df()
     assert np.allclose(want["mid"], got["price"])
