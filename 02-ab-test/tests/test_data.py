@@ -1,5 +1,6 @@
 """The stored data and the finished database. The database tests are skipped until src/build.py has run."""
 import json
+import re
 from pathlib import Path
 
 import duckdb
@@ -57,3 +58,26 @@ def test_the_draw_is_fair_in_2019_and_was_not_in_2013(con):
     assert len(coin) == 6
     assert all(ok for (m, _), ok in coin.items() if m == TEST_MONTH)
     assert not any(ok for (m, _), ok in coin.items() if m == OLD_MONTH)
+
+
+def test_readme_numbers_match_the_database(con):
+    def one(sql: str):
+        return con.execute(sql).fetchone()[0]
+
+    coin = {(m, k): v for m, k, v in con.execute("select month, measure, value from mart_coin").fetchall()}
+    new = f"month = '{TEST_MONTH}'"
+    gap = dict(con.execute(f"select prev_color, rating_gap from mart_coin_detail where {new}").fetchall())
+    disorder = one(f"""select max(ahead) from (select epoch(max(started_at) over (order by game_id) - started_at) as ahead
+                       from fact_game where {new})""")
+    want = {
+        "games": f"{SOURCE[TEST_MONTH]['games']:,}",
+        "rows": f"{one(f'select count(*) from play where {new}'):,}",
+        "counted": f"{one(f'select count(*) from mart_play where {new}'):,}",
+        "rematch": f"{one(f'''select count(*) from excluded_play where {new} and reason = 'same opponent as before' '''):,}",
+        "after_white": f"{gap['white']:+.1f}", "after_black": f"{gap['black']:+.1f}", "disorder": f"{disorder:.0f}",
+        "draw_low": f"{one(f'''select white_share from mart_draw where {new} and prev_color = 'white' and opponent_prev_color = 'black' '''):.0f}",
+    }
+    for key, measure in (("rating", "rating gap"), ("prev", "previous win gap"), ("regular", "one-sided regulars")):
+        want[key + "_new"], want[key + "_old"] = f"{coin[TEST_MONTH, measure]:.2f}", f"{coin[OLD_MONTH, measure]:.2f}"
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert dict(re.findall(r"<!--n:(\w+)-->([+-]?[\d.,]*\d)", text)) == want

@@ -6,5 +6,13 @@
     "games": 121332,
     "first_day": "2012-12-31",
     "last_day": "2013-01-31"
+  },
+  "2019-11": {
+    "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2019-11.pgn.zst",
+    "bytes": 1250000000,
+    "sha256": "48062967c9e73d0ff7fcb0fad17a443944c1b2713c494dd75a1a2ab71d57d33f",
+    "games": 4238243,
+    "first_day": "2019-11-01",
+    "last_day": "2019-11-04"
   }
 }

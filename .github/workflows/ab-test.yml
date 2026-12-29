@@ -1,0 +1,27 @@
+name: ab test
+
+on:
+  push:
+    paths: ["02-ab-test/**", ".github/workflows/ab-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 02-ab-test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: 02-ab-test/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python src/build.py
+      - run: ruff check .
+      - run: python -m pytest -q

@@ -107,4 +107,13 @@ Chess is not a puzzle game and the data is from 2019. The method carries over to
 
 ## Changes
 
-None.
+**30 December 2026, after the checks and before any outcome was read.** The November rows pass the three checks. A closer
+look at the draw, using only things fixed before the game, showed two facts that October had not shown:
+
+- The server looks at the previous colour of both players, not only of one.
+- White's rating is 0.5 points higher overall, but this is +4.9 after a White game and -3.8 after a Black game. The two
+  nearly cancel. Colour history does not explain them.
+
+The groups, the main estimate and the decision rule stay as they are. Two backup checks are added: the same estimate with
+the opponent's previous colour added to the strata, and with the player's own rating (bands of 100 points) added. The README
+will show both next to the main result. The effect after each previous colour will carry a warning about the rating gap.
