@@ -13,7 +13,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 GAMES = ROOT / "data" / "games"
 DB = ROOT / "data" / "ab.duckdb"
-SQL = ("01_tables.sql", "02_play.sql", "03_scope.sql", "04_coin.sql")
+SQL = ("01_tables.sql", "02_play.sql", "03_scope.sql", "04_coin.sql", "05_readout.sql")
 
 
 def run_sql(con: duckdb.DuckDBPyConnection, files: tuple[str, ...] = SQL) -> None:
