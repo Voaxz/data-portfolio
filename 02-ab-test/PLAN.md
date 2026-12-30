@@ -117,3 +117,7 @@ look at the draw, using only things fixed before the game, showed two facts that
 The groups, the main estimate and the decision rule stay as they are. Two backup checks are added: the same estimate with
 the opponent's previous colour added to the strata, and with the player's own rating (bands of 100 points) added. The README
 will show both next to the main result. The effect after each previous colour will carry a warning about the rating gap.
+
+**31 December 2026, the result.** The analysis code was committed first (9037782) after it had repeated the October numbers
+above; then it was run on November. Nothing in the plan was changed. One detail was left open above and is fixed in that
+code: for the opponent's rating advantage, "own rating" means bands of 100 points.

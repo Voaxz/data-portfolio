@@ -1,0 +1,34 @@
+{
+ "plays": 5304128,
+ "players": 266945,
+ "rates": {
+  "win_white": 49.845347,
+  "win_black": 46.409526,
+  "again_white": 79.274106,
+  "again_black": 79.256721
+ },
+ "dashboard": {
+  "after_win": 81.780917,
+  "after_draw": 79.906723,
+  "after_loss": 76.699859
+ },
+ "worth_it": 10.0,
+ "experiment": {
+  "value": 1.02,
+  "low": -0.98,
+  "high": 3.01
+ },
+ "opponent": {
+  "value": 3.33,
+  "low": 2.83,
+  "high": 3.84
+ },
+ "implied": 5.08,
+ "colour_step": 3.454683,
+ "hidden": 0.319461,
+ "false_alarms": {
+  "splits": 1000,
+  "by_game": 49.3,
+  "by_player": 5.9
+ }
+}

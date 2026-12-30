@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do easier matches keep players?</title>
+<meta name="claude:search" content="Decision note on an A/B test hidden in online chess: the easier side wins more often but plays again just as often. Bars and an interval chart show the result, a slider sets how large an effect would be worth the work, and a sample size calculator plans the next test. English and Turkish.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151514);--ink:light-dark(#1a1a19,#f1f1ee);--soft:light-dark(#5f5f5b,#b0b0a9);--line:light-dark(#dededa,#3a3a37);--panel:light-dark(#f1f1ee,#20201e);--white:light-dark(#257de0,#338ced);--black:light-dark(#b9b9b3,#73736d);--mark:light-dark(#e5391f,#ff6a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px)}h3{font-size:17px;margin:0}p{margin:.5em 0 0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.soft{color:var(--soft)}
+button,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;min-height:44px;padding:0 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+header{background:#1a1a19;color:#fff}header p{color:#cfcfc9;font-size:18px}h1{font-size:clamp(34px,6vw,60px);max-width:24ch}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:start}.lang{display:flex;gap:6px;flex:none}
+.lang button{background:none;color:#fff;border-color:#8a8a84}.lang button[aria-pressed=true]{background:#fff;color:#1a1a19}
+.board{height:24px;background:repeating-conic-gradient(#1a1a19 0 25%,#e9e9e4 0 50%) 0 0/24px 24px}
+.answer{border-top:1px solid #55554f;margin-top:22px;padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 36px}
+.answer .big{font-size:clamp(34px,5vw,50px)}.answer p{font-size:16px;margin:2px 0 0}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px;margin-top:22px}
+.bar{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-top:6px}.bar i{display:flex;align-items:center;gap:8px;font-style:normal;font-variant-numeric:tabular-nums}
+.bar b{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--black)}.bar.w b{background:var(--white)}
+#ruler{width:100%;display:block;margin-top:16px}#ruler text{fill:var(--ink);font-size:15px}#ruler .s{fill:var(--soft);font-size:14px}
+input[type=range]{width:min(100%,420px);padding:0;border:0;accent-color:var(--mark);background:none;display:block}
+#verdict{font-size:20px;font-weight:600;min-height:3.1em}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 28px;margin-top:18px}.calc label{display:grid;gap:4px;align-content:end}.calc input,.calc select{width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 36px;margin-top:24px}.out .big{font-size:clamp(34px,5vw,50px)}.out p{margin:2px 0 0}
+ul{padding-inline-start:20px;max-width:72ch}li{margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="band" style="padding-bottom:28px"><div class="in">
+<div class="top"><h1 data-t="h1"></h1><div class="lang" role="group" aria-label="Language"><button id="tr" type="button">TR</button><button id="en" type="button">EN</button></div></div>
+<p data-t="lead"></p>
+<div class="answer" id="answer"></div>
+</div></div><div class="board" aria-hidden="true"></div></header>
+
+<main>
+<section class="band"><div class="in">
+<h2 data-t="barsH"></h2><p data-t="barsP"></p>
+<div class="pair" id="bars"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+<h2 data-t="rulerH"></h2><p data-t="rulerP"></p>
+<svg id="ruler" role="img"></svg>
+<label for="worth" data-t="worthL" style="display:block;margin-top:14px"></label>
+<input id="worth" type="range" min="1" max="12" step="0.5">
+<p id="verdict" aria-live="polite"></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 data-t="wrongH"></h2><ul id="wrong"></ul>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in">
+<h2 data-t="calcH"></h2><p data-t="calcP"></p>
+<div class="calc">
+<label for="rate"><span data-t="rateL"></span><input id="rate" type="number" min="1" max="98" step="any" value="75" inputmode="decimal"></label>
+<label for="change"><span data-t="changeL"></span><input id="change" type="number" min="0.1" max="50" step="any" value="1" inputmode="decimal"></label>
+<label for="daily"><span data-t="dailyL"></span><input id="daily" type="number" min="1" step="any" value="20000" inputmode="numeric"></label>
+<label for="power"><span data-t="powerL"></span><select id="power"><option value="0.841621">80%</option><option value="1.281552">90%</option></select></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div></section>
+</main>
+<footer class="band soft"><div class="in"><p data-t="foot"></p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+const T={en:{
+h1:"Do easier matches keep players? Not enough to pay for the work",
+lead:"Players leave after losing, so making matches easier sounds right. A chess server tested it by accident: it draws who plays White, and White wins more often.",
+a1:"extra returns per 1,000 matches made 10 points easier. The likely range is {lo} to {hi}.",
+a2:"is what the usual win and loss dashboard would have promised. The test rules it out.",
+a3:"player-games by {p} players, 1 to 4 November 2019.",
+barsH:"The easier side wins more, and plays again just as often",
+barsP:"The dashboard compares winners with losers, but tired players both lose and leave. The draw compares like with like.",
+b1:"Dashboard: plays again within an hour",b2:"Drawn colour: wins the game",b3:"Drawn colour: plays again within an hour",win:"after a win",loss:"after a loss",white:"White",black:"Black",
+rulerH:"Is the effect large enough?",rulerP:"Extra returns per 1,000 matches when the chance of winning rises by 10 points. Lines show 95% intervals.",
+r1:"What the dashboard implies",r2:"The experiment",r3:"Weaker opponents (not random)",line:"worth the work: {v}",
+worthL:"How many extra returns per 1,000 matches would pay for the work? 10 was fixed before the data was opened.",
+no:"At {v}, the answer is no: even the high end of the range ({hi}) does not reach it.",maybe:"At {v}, this data does not settle it: the range is {lo} to {hi}.",
+wrongH:"What could make this wrong",
+w:["Games that never started are not in the data. If {h}% of players saw Black and left for good before the first move, more than those who saw White, the answer would change from “no” to “not settled”. The data cannot show this.",
+"The colour moves the chance of winning by {s} points. The step to 10 points assumes a straight line. The comparison with weaker opponents covers larger steps and also stays far below 10.",
+"This is chess in 2019, and it measures one hour. A puzzle or shooter game needs its own test. The method carries over, the number does not."],
+calcH:"Plan your own test",calcP:"How many players a test needs before it can answer. Count players, not games: on this data, counting games found a difference between two identical groups in {g} of 100 tries; counting players, in {q}.",
+rateL:"Players who come back now (%)",changeL:"Smallest change worth finding (points)",dailyL:"New players per day in the test",powerL:"Chance of finding a real change",
+o1:"players in each group",o2:"days to fill both groups",o3:"days to run: at least one full week, because weekends differ",bad:"Check the numbers: the rate plus the change must stay below 100%.",
+foot:'Data: <a href="https://database.lichess.org/">Lichess open database</a>, CC0. The plan was published before the test data was opened: <a href="https://github.com/Voaxz/data-portfolio/tree/main/02-ab-test">plan, code and tests on GitHub</a>.'},
+tr:{
+h1:"Kolay maç oyuncuyu tutar mı? Emeğe değecek kadar değil",
+lead:"Oyuncular kaybedince gidiyor, bu yüzden maçları kolaylaştırmak mantıklı görünüyor. Bir satranç sunucusu bunu farkında olmadan denedi: beyazı kurayla veriyor ve beyaz daha sık kazanıyor.",
+a1:"ek dönüş, 10 puan kolaylaştırılan her 1.000 maçta. Olası aralık {lo} ile {hi}.",
+a2:"ek dönüşü alışıldık galibiyet-yenilgi panosu vaat ederdi. Test bunu dışlıyor.",
+a3:"oyuncu-maç, {p} oyuncu, 1-4 Kasım 2019.",
+barsH:"Kolay taraf daha çok kazanıyor, ama aynı sıklıkta yeniden oynuyor",
+barsP:"Pano kazananla kaybedeni karşılaştırır; oysa yorgun oyuncu hem kaybeder hem gider. Kura ise benzer oyuncuları karşılaştırır.",
+b1:"Pano: bir saat içinde yeniden oynayan",b2:"Kurayla gelen renk: kazanan",b3:"Kurayla gelen renk: bir saat içinde yeniden oynayan",win:"kazanınca",loss:"kaybedince",white:"Beyaz",black:"Siyah",
+rulerH:"Etki yeterince büyük mü?",rulerP:"Kazanma şansı 10 puan artınca 1.000 maç başına ek dönüş. Çizgiler %95 aralığı gösterir.",
+r1:"Panonun ima ettiği",r2:"Deney",r3:"Zayıf rakip (rastgele değil)",line:"emeğe değer: {v}",
+worthL:"1.000 maçta kaç ek dönüş bu emeği karşılar? 10 değeri, veri açılmadan önce belirlendi.",
+no:"Sınır {v} ise yanıt hayır: aralığın üst ucu ({hi}) bile oraya ulaşmıyor.",maybe:"Sınır {v} ise bu veri karar vermeye yetmiyor: aralık {lo} ile {hi}.",
+wrongH:"Bu sonucu ne bozabilir",
+w:["Hiç başlamayan maçlar veride yok. Siyahı görüp ilk hamleden önce temelli çıkanlar, beyazı görüp çıkanlardan %{h} fazlaysa yanıt “hayır”dan “belli değil”e döner. Veri bunu gösteremez.",
+"Renk, kazanma şansını {s} puan oynatıyor. 10 puana geçiş, ilişkinin düz bir çizgi olduğunu varsayıyor. Zayıf rakip karşılaştırması daha büyük farkları da kapsıyor ve o da 10’un çok altında.",
+"Bu 2019’un satrancı ve yalnızca bir saate bakıyor. Bulmaca ya da nişancı oyunu kendi testini ister. Yöntem taşınır, sayı taşınmaz."],
+calcH:"Kendi testini planla",calcP:"Bir testin yanıt verebilmesi için kaç oyuncu gerektiği. Maçı değil oyuncuyu say: bu veride maç saymak, aynı iki grubu 100 denemenin {g} tanesinde farklı buldu; oyuncu saymak {q} tanesinde.",
+rateL:"Şu an geri dönen oyuncular (%)",changeL:"Görmeye değer en küçük değişim (puan)",dailyL:"Teste günde giren yeni oyuncu",powerL:"Gerçek değişimi bulma olasılığı",
+o1:"oyuncu, her grupta",o2:"gün, iki grubu doldurmak için",o3:"gün sürmeli: hafta sonu farklı olduğu için en az bir tam hafta",bad:"Sayıları kontrol et: oran ile değişimin toplamı %100’ün altında olmalı.",
+foot:'Veri: <a href="https://database.lichess.org/">Lichess açık veritabanı</a>, CC0. Plan, test verisi açılmadan önce yayımlandı: <a href="https://github.com/Voaxz/data-portfolio/tree/main/02-ab-test">plan, kod ve testler GitHub’da</a>.'}};
+let D,L="en";
+const num=(v,d=0)=>v.toLocaleString(L==="tr"?"tr-TR":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).replace("-","−");
+const pct=v=>L==="tr"?"%"+num(v,1):num(v,1)+"%";
+const say=(k,o={})=>(T[L][k]??k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
+const short=v=>num(v,Number.isInteger(v)?0:1);
+
+function words(){
+  document.documentElement.lang=L;document.title=say("h1").split("?")[0]+"?";
+  const e=D.experiment,o={lo:num(e.low,0),hi:num(e.high,0),p:num(D.players),g:num(D.false_alarms.by_game),q:num(D.false_alarms.by_player),h:num(D.hidden,1),s:num(D.colour_step,1)};
+  for(const x of document.querySelectorAll("[data-t]")){const t=say(x.dataset.t,o);x.dataset.t==="foot"?x.innerHTML=t:x.textContent=t}
+  $("answer").innerHTML=[[num(e.value),"a1"],[num(D.implied),"a2"],[num(D.plays),"a3"]].map(([n,k])=>`<div><div class="big">${n}</div><p>${say(k,o)}</p></div>`).join("");
+  $("wrong").innerHTML=T[L].w.map(t=>`<li>${t.replace("{h}",o.h).replace("{s}",o.s)}</li>`).join("");
+  const r=D.rates,bar=(l,v,c)=>`<div class="bar ${c}"><span>${say(l)}</span><i><b style="width:${v*.75}%"></b>${pct(v)}</i></div>`;
+  $("bars").innerHTML=[["b1","win",D.dashboard.after_win,"loss",D.dashboard.after_loss,""],["b2","white",r.win_white,"black",r.win_black,"w"],["b3","white",r.again_white,"black",r.again_black,"w"]]
+    .map(([h,l1,v1,l2,v2,c])=>`<div><h3>${say(h)}</h3>${bar(l1,v1,c)}${bar(l2,v2,"")}</div>`).join("");
+  for(const l of["tr","en"])$(l).setAttribute("aria-pressed",l===L);
+  draw();calc();
+}
+function draw(){
+  const W=$("ruler").clientWidth||600,H=236,v=+$("worth").value,x=q=>12+(q+2)/14.5*(W-24),e=D.experiment;
+  const rows=[["r1",{value:D.implied},"--black"],["r2",e,"--white"],["r3",D.opponent,"--black"]];
+  const span=o=>"low"in o?` (${num(o.low,1)} ${L==="tr"?"ile":"to"} ${num(o.high,1)})`:"";
+  const flip=v>7.5;
+  $("ruler").setAttribute("viewBox",`0 0 ${W} ${H}`);$("ruler").style.height=H+"px";
+  $("ruler").setAttribute("aria-label",rows.map(([k,o])=>`${say(k)}: ${num(o.value,1)}${span(o)}`).join("; ")+"; "+say("line",{v:short(v)}));
+  $("ruler").innerHTML=[0,5,10].map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="26" y2="208" stroke="var(--line)"/><text class="s" x="${x(t)}" y="228" text-anchor="middle">${t}</text>`).join("")
+   +`<line x1="${x(v)}" x2="${x(v)}" y1="4" y2="208" stroke="var(--mark)" stroke-width="2"/><text x="${x(v)+(flip?-8:8)}" y="16" text-anchor="${flip?"end":"start"}">${say("line",{v:short(v)})}</text>`
+   +rows.map(([k,o,c],i)=>{const y=74+i*58,end=x(Math.max(o.high??0,o.value));
+     return `<g style="paint-order:stroke" stroke-linejoin="round"><text x="${x(0)+6}" y="${y-14}" stroke="var(--panel)" stroke-width="5" font-weight="${i===1?600:400}">${say(k)}</text>`
+      +("low"in o?`<line x1="${x(o.low)}" x2="${x(o.high)}" y1="${y}" y2="${y}" stroke="var(${c})" stroke-width="4" stroke-linecap="round"/>`:"")
+      +`<circle cx="${x(o.value)}" cy="${y}" r="7" fill="var(${c})" stroke="var(--panel)" stroke-width="2"/><text x="${end+12}" y="${y+5}" stroke="var(--panel)" stroke-width="5">${num(o.value,1)}${span(o)}</text></g>`}).join("");
+  $("verdict").textContent=say(e.high<v?"no":"maybe",{v:short(v),lo:num(e.low,1),hi:num(e.high,1)});
+}
+function calc(){
+  const p=+$("rate").value/100,d=+$("change").value/100,n=+$("daily").value,zb=+$("power").value,za=1.959964,q=p+d,m=(p+q)/2;
+  if(!(p>0&&d>0&&q<1&&n>0)){$("out").innerHTML=`<p>${say("bad")}</p>`;return}
+  const size=Math.ceil(((za*Math.sqrt(2*m*(1-m))+zb*Math.sqrt(p*(1-p)+q*(1-q)))/d)**2),days=Math.ceil(2*size/n);
+  $("out").innerHTML=[[size,"o1"],[days,"o2"],[Math.max(7,days),"o3"]].map(([v,k])=>`<div><div class="big">${num(v)}</div><p>${say(k)}</p></div>`).join("");
+}
+for(const l of["tr","en"])$(l).onclick=()=>{L=l;try{localStorage.setItem("lang",l)}catch{}words()};
+$("worth").oninput=draw;for(const i of["rate","change","daily","power"])$(i).oninput=calc;
+try{L=localStorage.getItem("lang")==="tr"?"tr":"en"}catch{}
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;$("worth").value=d.worth_it;words();const ro=new ResizeObserver(draw);ro.observe($("ruler").parentElement)});
+}</script>
+</body>
+</html>

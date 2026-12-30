@@ -23,5 +23,7 @@ jobs:
           cache-dependency-path: 02-ab-test/requirements.txt
       - run: pip install -r requirements.txt
       - run: python src/build.py
+      - run: python src/analyse.py
+      - run: git diff --exit-code reports/results.json   # the committed result comes from this code
       - run: ruff check .
       - run: python -m pytest -q

@@ -176,7 +176,7 @@ def analyse(con: duckdb.DuckDBPyConnection, month: str, splits: int = SPLITS) ->
 def rounded(v):
     if isinstance(v, dict):
         return {k: rounded(x) for k, x in v.items()}
-    return round(v, 4) if isinstance(v, float) else v
+    return round(v, 6) if isinstance(v, float) else v
 
 
 def main(month: str = MONTH) -> None:

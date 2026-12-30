@@ -6,7 +6,7 @@ The order is not random: I count what open junior data ads ask for and work down
 | Project | Question | Result | Skills |
 | --- | --- | --- | --- |
 | [1. When to buy](01-produce-prices) | Where can a hotel kitchen really save on fruit and vegetables? | The season moves a typical price 1.7x; a good forecast saves 1.2% | SQL, Python, forecasting, Excel, dashboard, Power BI |
-| [2. Do easier matches keep players?](02-ab-test) | Should a game team spend effort on easier matches? | In progress: plan, data and fairness checks are done, no result yet | A/B testing, SQL, Python |
+| [2. Do easier matches keep players?](02-ab-test) | Should a game team spend effort on easier matches? | No: a match 10 points easier brings back about 1 extra player per 1,000, and the work needs 10 | A/B testing, statistics, SQL, Python, Excel |
 
 ## What the ads ask for
 

@@ -1,0 +1,272 @@
+{
+  "month": "2019-11",
+  "plays": 5304128,
+  "players": 266945,
+  "dashboard": {
+    "after_win": 81.780917,
+    "after_draw": 79.906723,
+    "after_loss": 76.699859
+  },
+  "rates": {
+    "win_white": 49.845347,
+    "win_black": 46.409526,
+    "again_white": 79.274106,
+    "again_black": 79.256721
+  },
+  "effect": {
+    "win": {
+      "value": 3.454683,
+      "se": 0.046101,
+      "low": 3.364328,
+      "high": 3.545039
+    },
+    "again": {
+      "value": 0.03508,
+      "se": 0.035259,
+      "low": -0.034027,
+      "high": 0.104186
+    }
+  },
+  "predicted_by_dashboard": 0.175494,
+  "prediction_excluded": true,
+  "easier_match": {
+    "value": 0.101543,
+    "se": 0.101988,
+    "low": -0.09835,
+    "high": 0.301436
+  },
+  "decision": "do not spend effort",
+  "backups": {
+    "clustered by player and game": {
+      "win": {
+        "value": 3.454683,
+        "se": 0.062088,
+        "low": 3.332992,
+        "high": 3.576374
+      },
+      "again": {
+        "value": 0.03508,
+        "se": 0.03484,
+        "low": -0.033205,
+        "high": 0.103365
+      },
+      "easier": {
+        "value": 0.101543,
+        "se": 0.100703,
+        "low": -0.095832,
+        "high": 0.298917
+      }
+    },
+    "opponent's previous colour added": {
+      "win": {
+        "value": 3.476269,
+        "se": 0.048227,
+        "low": 3.381746,
+        "high": 3.570791
+      },
+      "again": {
+        "value": 0.017157,
+        "se": 0.03717,
+        "low": -0.055696,
+        "high": 0.09001
+      },
+      "easier": {
+        "value": 0.049355,
+        "se": 0.106886,
+        "low": -0.160138,
+        "high": 0.258848
+      }
+    },
+    "own rating added": {
+      "win": {
+        "value": 3.459478,
+        "se": 0.04611,
+        "low": 3.369104,
+        "high": 3.549853
+      },
+      "again": {
+        "value": 0.02839,
+        "se": 0.035144,
+        "low": -0.04049,
+        "high": 0.097271
+      },
+      "easier": {
+        "value": 0.082065,
+        "se": 0.101528,
+        "low": -0.116925,
+        "high": 0.281056
+      }
+    }
+  },
+  "slices": {
+    "time_control: 120+1": {
+      "plays": 510946,
+      "win": {
+        "value": 3.45851,
+        "se": 0.148839,
+        "low": 3.166791,
+        "high": 3.750228
+      },
+      "again": {
+        "value": -0.236397,
+        "se": 0.117204,
+        "low": -0.466112,
+        "high": -0.006681
+      }
+    },
+    "time_control: 180+0": {
+      "plays": 1164882,
+      "win": {
+        "value": 3.40691,
+        "se": 0.097882,
+        "low": 3.215065,
+        "high": 3.598754
+      },
+      "again": {
+        "value": 0.0295,
+        "se": 0.075734,
+        "low": -0.118936,
+        "high": 0.177936
+      }
+    },
+    "time_control: 180+2": {
+      "plays": 489508,
+      "win": {
+        "value": 3.7751,
+        "se": 0.150649,
+        "low": 3.479834,
+        "high": 4.070367
+      },
+      "again": {
+        "value": -0.04162,
+        "se": 0.126202,
+        "low": -0.288971,
+        "high": 0.205732
+      }
+    },
+    "time_control: 300+0": {
+      "plays": 1118532,
+      "win": {
+        "value": 4.02729,
+        "se": 0.09871,
+        "low": 3.833821,
+        "high": 4.220758
+      },
+      "again": {
+        "value": 0.040771,
+        "se": 0.083935,
+        "low": -0.123739,
+        "high": 0.205281
+      }
+    },
+    "time_control: 300+3": {
+      "plays": 341930,
+      "win": {
+        "value": 4.601458,
+        "se": 0.17868,
+        "low": 4.251251,
+        "high": 4.951665
+      },
+      "again": {
+        "value": 0.11137,
+        "se": 0.162381,
+        "low": -0.20689,
+        "high": 0.429631
+      }
+    },
+    "time_control: 60+0": {
+      "plays": 1678330,
+      "win": {
+        "value": 2.769777,
+        "se": 0.083147,
+        "low": 2.606811,
+        "high": 2.932742
+      },
+      "again": {
+        "value": 0.124943,
+        "se": 0.05309,
+        "low": 0.020888,
+        "high": 0.228998
+      }
+    },
+    "prev_color: black": {
+      "plays": 2532610,
+      "win": {
+        "value": 3.444126,
+        "se": 0.065855,
+        "low": 3.315054,
+        "high": 3.573199
+      },
+      "again": {
+        "value": -0.07096,
+        "se": 0.051312,
+        "low": -0.17153,
+        "high": 0.029611
+      }
+    },
+    "prev_color: none": {
+      "plays": 238250,
+      "win": {
+        "value": 3.352415,
+        "se": 0.204291,
+        "low": 2.952012,
+        "high": 3.752818
+      },
+      "again": {
+        "value": -0.163606,
+        "se": 0.195353,
+        "low": -0.546491,
+        "high": 0.21928
+      }
+    },
+    "prev_color: white": {
+      "plays": 2533268,
+      "win": {
+        "value": 3.475741,
+        "se": 0.066654,
+        "low": 3.345102,
+        "high": 3.60638
+      },
+      "again": {
+        "value": 0.161558,
+        "se": 0.051327,
+        "low": 0.060958,
+        "high": 0.262158
+      }
+    }
+  },
+  "next_day": {
+    "player_days": 342999,
+    "rate": 75.482727,
+    "value": -0.293587,
+    "se": 0.147977,
+    "low": -0.583617,
+    "high": -0.003557
+  },
+  "opponent_100_stronger": {
+    "win": {
+      "value": -9.955008,
+      "se": 0.025746,
+      "low": -10.005469,
+      "high": -9.904547
+    },
+    "again": {
+      "value": -0.331698,
+      "se": 0.025709,
+      "low": -0.382086,
+      "high": -0.281309
+    },
+    "easier": {
+      "value": 0.333197,
+      "se": 0.025841,
+      "low": 0.28255,
+      "high": 0.383844
+    }
+  },
+  "false_alarms": {
+    "splits": 1000,
+    "by_game": 49.3,
+    "by_player": 5.9
+  },
+  "hidden_black_leavers": 0.319461
+}
