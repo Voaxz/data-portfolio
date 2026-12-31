@@ -1,0 +1,3 @@
+# From prop.test in R: players with 21+ games minus players with 1 game (your q5 result), in percentage points, 1 decimal.
+# One line, three numbers: difference, low end, high end of the 95% interval. R code goes into return_test.R.
+

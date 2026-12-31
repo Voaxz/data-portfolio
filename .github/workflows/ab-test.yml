@@ -27,3 +27,5 @@ jobs:
       - run: git diff --exit-code reports/results.json   # the committed result comes from this code
       - run: ruff check .
       - run: python -m pytest -q
+      - name: Check my own answers
+        run: python my-analysis/check.py

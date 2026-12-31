@@ -1,0 +1,93 @@
+{
+ "q1": {
+  "rows": 6,
+  "columns": 4,
+  "result": "e66fbbf75958ec050d6b91e72e71132a3ca6fd37e5234e048d797f087ff6f549",
+  "any_order": "dc1d6a18227c6ab85145902a4c6c93ea80e459d32da0d1a45c01218909d48ce3",
+  "by_column": [
+   "bdfbd43ae7160036607c6cb2b9f3022636e7d72b147ec5b6e424d4ef373653e5",
+   "f5e98cfdd24fba3f11e718446a5f03908625cb5846b386ff8fdf354024e8c9d7",
+   "2c7bf43d95bdad86d5d85dece50667eac09d5919374474c25ffd2a2785e9c09b",
+   "3db7789a0ad41fbded3271df9663d2da6da67750c4e22e3078f75101aef1d172"
+  ],
+  "slips": {
+   "017d5e28f410bfb7ff67d2917c8a310168e02bf8e5486fcc480492175b1271c8": "these numbers mix both months; keep only 2019-11"
+  }
+ },
+ "q2": {
+  "rows": 2,
+  "columns": 3,
+  "result": "d4a7a4977fd9008094bfcba95130a795b2001a24a33fc4b9d017ab0857ff605c",
+  "any_order": "d4a7a4977fd9008094bfcba95130a795b2001a24a33fc4b9d017ab0857ff605c",
+  "by_column": [
+   "5f5d4be1295a52c8f9d0f7dbfa6394820cfc28b06aa7f53f04cf6fe38f349400",
+   "11bde35aee7cbf212c0444b9d82b48866b93af1d94b390cdfc4e909a47403197",
+   "ebb93a5e29f421cf880ad53d9b485aa4dd85e6f1ae77c90ef4240093caebfff3"
+  ],
+  "slips": {
+   "6feaa215e04c4b1dd388a69f2ec6c4fc641d4f6229a38a223e5b7ab16af8c8ba": "tournaments and bots are still in"
+  }
+ },
+ "q3": {
+  "rows": 3,
+  "columns": 3,
+  "result": "335588817ef7db405179b588140fcc28a34e6fe3a6050c95d026a32982628c73",
+  "any_order": "ad27371305312b72d7ed7b9418521a019f6064f23dd7c041b035c069d30a49d0",
+  "by_column": [
+   "a1054b5351703d87cdac2bc34df01a18169ca734e72b960e322dbd6dc3c0db56",
+   "f63949538684daa29560993463aefc75e03f01454d600b8bff3e5fc89205fbc7",
+   "57af1d98c4ad66007a38f41cf550749bcab5d59c10019c588ad91bad058e8f54"
+  ],
+  "slips": {
+   "52e10f2c90c27ca2fe3b77108c0aa8eb7fa20b6f689e4f76e43c3208010a6a00": "the next game may be on a later day; filter the day after lead(), not before",
+   "a29e17dd7a05d295441c0d240a733c6d5243a311a4ee33dfaebcfb09fdc54128": "the next game can have any time control; filter the time control after lead(), not before",
+   "fbd326923f705d4eb4a71b9b410eab76f098361ebd828273c4309b11ce68e1a5": "rows without a next game are still counted"
+  }
+ },
+ "q4": {
+  "rows": 1,
+  "columns": 3,
+  "result": "6a7b1be471bba1cbe79b380cb4e11d2eaf4af27abc175e11247c4c0f61a4a616",
+  "any_order": "6a7b1be471bba1cbe79b380cb4e11d2eaf4af27abc175e11247c4c0f61a4a616",
+  "by_column": [
+   "e5e45790573787b4a04b33640d7c003de0b6bc1ebf0c80b991fa97ff7d845c20",
+   "09e520bed665b541d193ca7a3bb51905c46e18a86b41101f49f4c23c08cf7248",
+   "d7828621a853ad4f56e2052da91b1d7bdb344ec4b6875c66098a604ff1c5fae7"
+  ],
+  "slips": {
+   "6a85e98f2e187156bb9fb36e42180a0da579bf18dc191d14d61b8e724e996155": "this is the answer for 60 minutes; the question asks for 30",
+   "905fe95280f783b4403d955f801322d7f6b9d52be0bd08108d1ae9e487527744": "a gap of exactly 30 minutes does not start a new session"
+  }
+ },
+ "q5": {
+  "rows": 4,
+  "columns": 4,
+  "result": "8d00e43816d4b5eb8d2d076ba7ca38ab4b9c4134aadaa8558433ca6de638c744",
+  "any_order": "89a2954bfaeeff86b5c7242062094c35d4ca88d58f79e33af8aca49accfcea1f",
+  "by_column": [
+   "1e66af4e22b7f35ab52b194ca42d2ee2b87dd75b65e671965d150afede3c4812",
+   "4868611007264dc86faf0297248266f0a6b27df27d1032a3a588b82ea2eb6075",
+   "c758904d40632d33df116f79d378cb5b4a2734a494b4cb15604989acd5a55e9c",
+   "e59efb10f16c560ebe2e726e8f5ed8038f1641f2d0730955fa72fc2555c0f349"
+  ],
+  "slips": {
+   "0aa47ea009a6303df084e7b25f39cb931d86d6ff8b3425b87f7a4500b9316b41": "players are counted once for every game on 2 November; the second table needs one row per player",
+   "68af1102bcc3308aabbc5f45526ea29b77d45b3e70e91fbef758c54ddd381ef3": "players who did not come back are missing; look at the kind of join"
+  }
+ },
+ "r": {
+  "rows": 1,
+  "columns": 3,
+  "result": "64bbd8d339beb9abb397590fe592cb8123a67b8a1b39eb122976a789a8053d5e",
+  "any_order": "64bbd8d339beb9abb397590fe592cb8123a67b8a1b39eb122976a789a8053d5e",
+  "by_column": [
+   "a39cb03f92fc9139c20171ff2606597d995e474556eab234a6dd0a18c5f5c656",
+   "39f34b21502577b911881a26c1a24820ac448fcd2646e74f7d55edfcedeaeecd",
+   "b6db6581f6c3b52cff28b2287733ece519cd168ddcbe5c78517f8d86db7ca0d4"
+  ],
+  "slips": {
+   "2052fd178040253f7d4c23171200f49c3d082c165bf973bb037846b5c3cf5b95": "right size, wrong sign: 21+ games minus 1 game",
+   "6848a07314c785959e089f0f4f6eac2860dca1c8f7625138bdde33d91077eaad": "give percentage points: multiply the shares by 100"
+  }
+ }
+}

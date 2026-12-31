@@ -135,8 +135,9 @@ The Parquet files are in the repository. `python src/fetch.py` makes them again 
 ## Who did what
 
 I set the direction, projects that answer what job ads ask for, and I answer for the result. The question, the plan, the
-code and this text were drafted with an AI assistant (Claude). My own part, SQL answers and a written
-readout, will go into a `my-analysis/` folder; it has not started.
+code and this text were drafted with an AI assistant (Claude). My own part is in
+[`my-analysis/`](my-analysis): five SQL answers checked by `check.py`, a test in R, a written readout and an Excel summary.
+It has not started yet; the folder says how far it is.
 
 Data: [Lichess open database](https://database.lichess.org/), CC0. User names and links to games are not stored here.
 Limits: one game, chess, over three days in 2019. The method carries over to another product; the number does not.
