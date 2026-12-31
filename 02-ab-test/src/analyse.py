@@ -102,7 +102,7 @@ def false_alarms(again: np.ndarray, player: np.ndarray, splits: int = SPLITS, se
 
 
 def hidden_share(again: np.ndarray, win: np.ndarray, white: np.ndarray, effect: dict, easier: dict) -> float:
-    """Extra share of players who would have to see Black and leave for good, unseen, before the rule stops saying no.
+    """Share of the Black draws, beyond White's, that would have to end unseen with no new game in the hour, before the rule stops saying no.
 
     With a share h of unseen leavers the rates of Black fall by the factor (1 - h). The width of the interval is kept.
     """

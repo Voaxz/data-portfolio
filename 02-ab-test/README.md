@@ -8,7 +8,8 @@ Players leave after losing, so product teams are tempted to make matches easier.
 ## What I found
 
 **Making a match 10 points easier to win brings back about <!--n:easier-->1 extra player per 1,000 matches, and very likely no
-more than <!--n:easier_high-->3.** The plan asked for 10 before the work would pay. So: do not spend effort on easier matches to keep players.
+more than <!--n:easier_high-->3.** So: do not spend effort on easier matches to keep players. The plan asked for
+10 before the work would pay. That 10 is an assumption, but any limit above about 3 gives the same answer.
 
 | Measured on <!--n:plays-->5,304,128 player-games | Result | 95% interval |
 | --- | ---: | ---: |
@@ -17,8 +18,8 @@ more than <!--n:easier_high-->3.** The plan asked for 10 before the work would p
 | Effect of White on playing again | <!--n:again-->+0.04 points | <!--n:again_low-->-0.03 to <!--n:again_high-->+0.10 |
 | The same effect, if the dashboard gap were cause and effect | <!--n:predicted-->+0.18 points | outside the interval |
 
-The dashboard gap of five points is real, but the best estimate is that losing itself explains only a fifth of it. The rest is
-about who loses: tired or annoyed players do both.
+The dashboard gap of five points is real, but the best estimate is that losing itself explains about a fifth of it, and at most
+three fifths. The rest comes from who loses and when: a tired player, for example, may both lose more and leave more.
 
 ## The idea
 
@@ -27,8 +28,7 @@ more. A fair answer needs something that changes the chance of winning at random
 server chose who played White, and White wins slightly more often. Every game is therefore a small A/B test.
 
 The usual A/B portfolio project runs one test on two ready-made groups. Here the plan was published before the test data was
-opened, the code was finished before the result was read, and the draw had to prove that it was fair
-before anyone looks at the result.
+opened, the code was finished before the result was read, and the draw had to pass a fairness check first.
 
 ## Was the draw fair?
 
@@ -58,6 +58,8 @@ Effect of a 10-point easier match on playing again, in points. The rule in the p
 | Own rating added | <!--n:e_elo-->+0.08 | <!--n:e_elo_low-->-0.12 to <!--n:e_elo_high-->+0.28 |
 | A different route: weaker opponents, not random | <!--n:e_gap-->+0.33 | <!--n:e_gap_low-->+0.28 to <!--n:e_gap_high-->+0.38 |
 
+- **The two routes do not fully agree.** Weaker opponents bring back about 3 extra players per 1,000, the draw about 1. Both are
+  far below 10. The draw decides, because opponents are not given at random.
 - **Count players, not games.** The players were split into two random halves 1,000 times. A test that counts games found a
   "difference" in <!--n:aa_game-->49% of the splits; one that counts players, in <!--n:aa_player-->6%.
 - **The next day.** Players whose first game of the day was White came back the next day
@@ -83,9 +85,10 @@ have opposite signs, like the rating gaps above: read them together, not alone.
 
 </details>
 
-**The weakest point.** Games that never started are not in the files. If <!--n:hidden-->0.3% of players saw Black and left for
-good before the first move, more than after seeing White, the answer would change from "no" to "not settled". The data cannot
-show whether that happens. The result also stretches a <!--n:step-->3.5 point advantage to 10 points along a straight line.
+**The weakest point.** Games that never started are not in the files. Players who are given Black may leave before the first
+move, and stay away for the hour, more often than players given White. If that happens in <!--n:hidden-->0.3% of the draws, about
+<!--n:hidden_cases-->8,500 times in these three days, the answer changes from "no" to "not settled". The data cannot show it.
+The result also stretches a <!--n:step-->3.5 point advantage to 10 points along a straight line.
 
 ## Traps in the data
 

@@ -96,6 +96,15 @@ def test_the_main_estimate_can_be_redone_from_the_readout_table(con):
     assert abs(win - r["effect"]["win"]["value"]) < 1e-3 and abs(again - r["effect"]["again"]["value"]) < 1e-3
 
 
+def test_the_words_of_the_readme_fit_the_numbers():
+    r = json.loads((ROOT / "reports" / "results.json").read_text())
+    implied = 10 * r["predicted_by_dashboard"] / r["effect"]["win"]["value"]
+    assert 0.17 < r["easier_match"]["value"] / implied < 0.23          # "about a fifth"
+    assert 0.55 < r["easier_match"]["high"] / implied < 0.605          # "at most three fifths"
+    assert 0.25 < r["easier_match"]["high"] < 0.35                     # "any limit above about 3" per 1,000
+    assert r["decision"] == "do not spend effort"
+
+
 def test_the_fake_test_behaves_as_promised():
     alarms = json.loads((ROOT / "reports" / "results.json").read_text())["false_alarms"]
     assert alarms["splits"] == 1000 and 3.5 <= alarms["by_player"] <= 6.5
@@ -120,6 +129,10 @@ def test_readme_numbers_match_the_database(con):
     }
     for key, measure in (("rating", "rating gap"), ("prev", "previous win gap"), ("regular", "one-sided regulars")):
         want[key + "_new"], want[key + "_old"] = f"{coin[TEST_MONTH, measure]:.2f}", f"{coin[OLD_MONTH, measure]:.2f}"
-    want |= result_numbers(json.loads((ROOT / "reports" / "results.json").read_text()))
+    results = json.loads((ROOT / "reports" / "results.json").read_text())
+    unseen = results["hidden_black_leavers"] / 100
+    black = one(f"select count(*) from mart_play where {new} and color = 'black'")
+    want["hidden_cases"] = f"{round(unseen / (1 - unseen) * black, -2):,.0f}"
+    want |= result_numbers(results)
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert dict(re.findall(r"<!--n:(\w+)-->([+-]?[\d.,]*\d)", text)) == want
