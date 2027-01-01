@@ -1,0 +1,27 @@
+name: who to call
+
+on:
+  push:
+    paths: ["03-who-to-call/**", ".github/workflows/who-to-call.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03-who-to-call
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: 03-who-to-call/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python src/build.py
+      - run: ruff check .
+      - run: python -m pytest -q

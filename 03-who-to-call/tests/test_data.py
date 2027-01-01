@@ -79,6 +79,14 @@ def test_readme_numbers_match_the_database(con):
     same, pairs = con.execute("""select count(*) filter (where quantity = before), count(before) from (
         select quantity, lag(quantity) over (partition by invoice, product_code, price order by line_id) as before
         from mart_line where not is_return)""").fetchone()
+    # How often would two different products on the same invoice have the same quantity? A yardstick for the line above.
+    chance = con.execute("""
+        with a as (select line_id, invoice, product_code, quantity,
+                          row_number() over (partition by invoice, product_code, price order by line_id) as n
+                   from mart_line where not is_return)
+        select avg(p) from (select avg((o.quantity = a.quantity)::int) as p
+                            from a join a o on o.invoice = a.invoice and o.product_code <> a.product_code
+                            where a.n = 2 group by a.line_id)""").fetchone()[0]
     first, usual_month = con.execute("""with m as (select date_trunc('month', first_order_date) as month, count(*) as n from dim_customer group by 1)
         select max(n) filter (where month = '2009-12-01'), median(n) filter (where month between '2010-06-01' and '2011-11-01') from m""").fetchone()
     back = """select 100 * avg((not went_quiet)::int) from mart_snapshot join dim_cutoff using (cutoff)
@@ -98,6 +106,7 @@ def test_readme_numbers_match_the_database(con):
         "no_customer": f"{-bridge['no customer number'][1] / 1e6:.1f}",
         "first_month": f"{first:,}", "usual_month": f"{usual_month:.0f}",
         "same": f"{100 * same / pairs:.0f}",
+        "chance": f"{100 * chance:.0f}",
         "back": f"{one(back):.0f}",
     }
     text = (ROOT / "README.md").read_text(encoding="utf-8")

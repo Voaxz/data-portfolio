@@ -7,6 +7,7 @@ The order is not random: I count what open junior data ads ask for and work down
 | --- | --- | --- | --- |
 | [1. When to buy](01-produce-prices) | Where can a hotel kitchen really save on fruit and vegetables? | The season moves a typical price 1.7x; a good forecast saves 1.2% | SQL, Python, forecasting, Excel, dashboard, Power BI |
 | [2. Do easier matches keep players?](02-ab-test) | Should a game team spend effort on easier matches? | No: a match 10 points easier brings back about 1 extra player per 1,000, and the work needs 10 | A/B testing, statistics, SQL, Python, Excel |
+| [3. Who should get a call?](03-who-to-call) (in progress) | Which 50 customers should a wholesaler call this month? | Plan, data model and tests are ready; the result comes next | SQL data model, customer analytics, Python |
 
 ## What the ads ask for
 
